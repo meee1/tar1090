@@ -9,8 +9,9 @@ Build (Ubuntu/Debian host: `gcc-arm-linux-gnueabihf cmake git make`):
 
 Load and run (default password `analog`):
 
-    ssh root@192.168.2.1 'tar xzf - -C /tmp' < pluto/build/tar1090-pluto.tar.gz
+    gunzip -c pluto/build/tar1090-pluto.tar.gz | ssh root@192.168.2.1 'tar xf - -C /tmp'
     ssh root@192.168.2.1 'sh /tmp/tar1090/start.sh --lat 1.23 --lon 4.56'
 
-Then open http://192.168.2.1:8080/. Extra readsb args (e.g. `--gain`) go after `start.sh`.
+Then open http://192.168.2.1:8080/ (use your Pluto's IP). Extra readsb args (e.g. `--gain`) go after `start.sh`.
+Stop with `sh /tmp/tar1090/start.sh stop`; readsb logs to `/tmp/readsb.log`.
 Not included: aircraft type/operator DB (wiedehopf/tar1090-db) and tar1090.sh history chunks.
