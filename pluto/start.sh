@@ -6,8 +6,9 @@ PIDS=/tmp/tar1090.pids
 [ -f $PIDS ] && kill $(cat $PIDS) 2>/dev/null; rm -f $PIDS; killall fr24feed 2>/dev/null
 [ "$1" = stop ] && exit 0
 
-ADSBLOL=yes DNS=1.1.1.1
+GAIN=slow ADSBLOL=yes DNS=1.1.1.1
 [ -f /mnt/jffs2/tar1090.conf ] && . /mnt/jffs2/tar1090.conf
+[ "$GAIN" = slow ] && GAIN=-10  # readsb: gain -10 = MODES_AUTO_GAIN = AD9361 slow_attack AGC
 set -- ${GAIN:+--gain $GAIN} ${LAT:+--lat $LAT} ${LON:+--lon $LON} "$@"
 
 if [ -n "$GW" ]; then
