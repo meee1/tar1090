@@ -9,10 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-linux-gnueabihf cmake
       - run: pluto/build.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: tar1090-pluto
           path: pluto/build/tar1090-pluto.tar.gz
