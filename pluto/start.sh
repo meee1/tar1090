@@ -35,7 +35,17 @@ mkdir -p /tmp/readsb
 "$D/readsb" --device-type plutosdr --net --net-bo-port 30005 --write-json /tmp/readsb \
     --write-json-every 1 --quiet "$@" > /tmp/readsb.log 2>&1 & echo $! >> $PIDS
 
-if [ -n "$ONLINE" ] && [ -n "$FR24KEY" ]; then
+# fr24feed (14MB closed binary) is too big for the firmware image: fetch it into RAM, pinned by sha256
+FR24=fr24feed_1.0.57-1_armhf.tgz FR24SHA=51c21f4a6c879a7b3f81428ed1035d108d28805fb894c72f71c5f6e5610fa59e
+if [ -n "$ONLINE" ] && [ -n "$FR24KEY" ] && [ ! -x /tmp/fr24feed ]; then
+    wget -q -O /tmp/$FR24 http://repo-feed.flightradar24.com/rpi_binaries/$FR24 \
+        && echo "$FR24SHA  /tmp/$FR24" | sha256sum -c -s \
+        && gunzip -c /tmp/$FR24 | tar xf - -O fr24feed_armhf/fr24feed > /tmp/fr24feed.new \
+        && chmod +x /tmp/fr24feed.new && mv /tmp/fr24feed.new /tmp/fr24feed \
+        || echo "fr24feed download failed"
+    rm -f /tmp/$FR24 /tmp/fr24feed.new
+fi
+if [ -n "$ONLINE" ] && [ -n "$FR24KEY" ] && [ -x /tmp/fr24feed ]; then
     cat > /tmp/fr24feed.ini <<EOF
 receiver="beast-tcp"
 host="127.0.0.1:30005"
@@ -47,5 +57,5 @@ mlat-without-gps="no"
 logmode="1"
 logpath="/tmp"
 EOF
-    "$D/fr24feed" --config-file=/tmp/fr24feed.ini > /tmp/fr24feed.out 2>&1 & echo $! >> $PIDS
+    /tmp/fr24feed --config-file=/tmp/fr24feed.ini > /tmp/fr24feed.out 2>&1 & echo $! >> $PIDS
 fi

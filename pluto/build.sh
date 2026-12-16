@@ -58,10 +58,6 @@ arm-linux-gnueabihf-strip "$STAGE/tar1090/readsb" "$STAGE/tar1090/busybox"
 cp -r "$HERE/../html/." "$STAGE/tar1090/html/"
 ln -s /tmp/readsb "$STAGE/tar1090/html/data"
 cp "$HERE/start.sh" "$HERE/autorun.sh" "$HERE/tar1090.conf.example" "$STAGE/tar1090/"
-# fr24feed is a closed static armhf binary from FR24; fetched, not built
-FR24=fr24feed_1.0.57-1_armhf.tgz
-[[ -f $FR24 ]] || curl -sfL -o $FR24 https://repo-feed.flightradar24.com/rpi_binaries/$FR24
-tar -xzf $FR24 -O fr24feed_armhf/fr24feed > "$STAGE/tar1090/fr24feed" && chmod +x "$STAGE/tar1090/fr24feed"
 # ponytail: no aircraft type DB (adds ~40MB of git clone); map + tracks work without it
 tar -C "$STAGE" -czf "$B/tar1090-pluto.tar.gz" tar1090
 ls -lh "$B/tar1090-pluto.tar.gz"
