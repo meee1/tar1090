@@ -57,7 +57,7 @@ cp readsb/readsb busybox/busybox "$STAGE/tar1090/"
 arm-linux-gnueabihf-strip "$STAGE/tar1090/readsb" "$STAGE/tar1090/busybox"
 cp -r "$HERE/../html/." "$STAGE/tar1090/html/"
 ln -s /tmp/readsb "$STAGE/tar1090/html/data"
-cp "$HERE/start.sh" "$HERE/tar1090.conf.example" "$STAGE/tar1090/"
+cp "$HERE/start.sh" "$HERE/autorun.sh" "$HERE/tar1090.conf.example" "$STAGE/tar1090/"
 # fr24feed is a closed static armhf binary from FR24; fetched, not built
 FR24=fr24feed_1.0.57-1_armhf.tgz
 [[ -f $FR24 ]] || curl -sfL -o $FR24 https://repo-feed.flightradar24.com/rpi_binaries/$FR24

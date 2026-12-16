@@ -11,10 +11,18 @@ GAIN=slow ADSBLOL=yes DNS=1.1.1.1
 [ "$GAIN" = slow ] && GAIN=-10  # readsb: gain -10 = MODES_AUTO_GAIN = AD9361 slow_attack AGC
 set -- ${GAIN:+--gain $GAIN} ${LAT:+--lat $LAT} ${LON:+--lon $LON} "$@"
 
+# Internet: GW for USB-only Pluto (PC routes for it), or DHCP on eth0 (Pluto+ native ethernet)
 if [ -n "$GW" ]; then
     ip route add default via "$GW" 2>/dev/null
     echo "nameserver $DNS" > /etc/resolv.conf
-    "$D/busybox" ntpd -n -q -p pool.ntp.org || echo "ntp sync failed, check GW $GW"
+fi
+online() { ip route | grep -q ^default; }
+if [ -d /sys/class/net/eth0 ]; then  # at boot DHCP may still be running
+    for i in $(seq 30); do online && break; sleep 1; done
+fi
+if online; then
+    ONLINE=1
+    "$D/busybox" ntpd -n -q -p pool.ntp.org || echo "ntp sync failed"
     if [ "$ADSBLOL" = yes ]; then
         U=/mnt/jffs2/adsblol-uuid
         [ -s $U ] || cat /proc/sys/kernel/random/uuid > $U
@@ -27,7 +35,7 @@ mkdir -p /tmp/readsb
 "$D/readsb" --device-type plutosdr --net --net-bo-port 30005 --write-json /tmp/readsb \
     --write-json-every 1 --quiet "$@" > /tmp/readsb.log 2>&1 & echo $! >> $PIDS
 
-if [ -n "$GW" ] && [ -n "$FR24KEY" ]; then
+if [ -n "$ONLINE" ] && [ -n "$FR24KEY" ]; then
     cat > /tmp/fr24feed.ini <<EOF
 receiver="beast-tcp"
 host="127.0.0.1:30005"

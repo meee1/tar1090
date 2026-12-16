@@ -2,7 +2,7 @@
 LAT=
 LON=
 GAIN=slow          # slow = AD9361 slow_attack AGC; or fixed dB 0..77
-GW=                # IP of the PC sharing internet with the Pluto, e.g. 192.168.4.10; empty = offline, no feeds
+GW=                # USB-only Pluto: IP of the PC routing for it, e.g. 192.168.4.10. Pluto+ on ethernet: leave empty (DHCP)
 DNS=1.1.1.1
-ADSBLOL=yes        # feed adsb.lol (needs GW); feeder uuid is kept in /mnt/jffs2/adsblol-uuid
+ADSBLOL=yes        # feed adsb.lol (needs internet); feeder uuid is kept in /mnt/jffs2/adsblol-uuid
 FR24KEY=           # sharing key; get one with: /tmp/tar1090/fr24feed --signup  (key lands in /etc/fr24feed.ini)
