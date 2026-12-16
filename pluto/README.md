@@ -16,7 +16,9 @@ Then open http://192.168.2.1:8080/ (use your Pluto's IP). Extra readsb args go a
 
 Gain defaults to the AD9361's slow_attack AGC (`GAIN=slow`, which passes readsb `--gain -10`).
 Set a fixed gain in dB (0..77) with `GAIN=` in the config file below.
+
 Stop with `sh /tmp/tar1090/start.sh stop`; readsb logs to `/tmp/readsb.log`.
+
 ## Feeding adsb.lol and Flightradar24
 
 The Pluto only has the USB network to its PC, so the PC must route for it.
