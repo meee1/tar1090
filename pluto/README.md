@@ -7,6 +7,10 @@ Build (Ubuntu/Debian host: `gcc-arm-linux-gnueabihf cmake git make`):
 
     pluto/build.sh
 
+`readsb-pluto.patch` is applied to readsb's Pluto input path: one bulk copy out of the uncached DMA buffer and the
+SC16Q11 lookup-table converter (AD9361 samples are 12-bit) instead of a per-sample float sqrt. On a Pluto Rev.C
+this takes readsb from 75% to 36% of one core.
+
 Or with only Docker on the host, building both the bundle and a firmware image (see below):
 
     pluto/docker-build.sh                    # stock ADALM-Pluto: base is ADI's plutosdr-fw release ($ADI_FW, default v0.40)

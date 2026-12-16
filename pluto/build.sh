@@ -39,6 +39,8 @@ cmake -S libad9361 -B libad9361/b "${CM[@]}" -DPYTHON_BINDINGS=OFF -DWITH_DOC=OF
 cmake --build libad9361/b -j$J --target ad9361 >/dev/null  # its test binary does not link static
 cmake --install libad9361/b >/dev/null
 
+# Pluto input path: table converter instead of per-sample float sqrt, no extra IQ copy
+git -C readsb checkout -q -- . && git -C readsb apply --whitespace=nowarn "$HERE/readsb-pluto.patch"
 make -s -C readsb clean
 PKG_CONFIG_LIBDIR=$P/lib/pkgconfig:$P/share/pkgconfig PKG_CONFIG_SYSROOT_DIR= \
 make -s -C readsb -j$J readsb PLUTOSDR=yes ZLIB_STATIC=yes DISABLE_INTERACTIVE=yes \

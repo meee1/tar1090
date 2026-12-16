@@ -1,0 +1,30 @@
+diff --git a/sdr_plutosdr.c b/sdr_plutosdr.c
+index 7805a3b..5155507 100644
+--- a/sdr_plutosdr.c
++++ b/sdr_plutosdr.c
+@@ -155,7 +155,8 @@ bool plutosdrOpen()
+         return false;
+     }
+ 
+-    PLUTOSDR.converter = init_converter(INPUT_SC16,
++    // AD9361 samples are 12-bit sign-extended in 16 bits, i.e. SC16Q11: integer/table converter, full scale
++    PLUTOSDR.converter = init_converter(INPUT_SC16Q11,
+             Modes.sample_rate,
+             Modes.dc_filter,
+             &PLUTOSDR.converter_state);
+@@ -274,7 +275,14 @@ void plutosdrRun() {
+         p_end = iio_buffer_end(PLUTOSDR.rxbuf);
+         p_dat = iio_buffer_first(PLUTOSDR.rxbuf, PLUTOSDR.rx0_i);
+ 
+-        for (p_dat = iio_buffer_first(PLUTOSDR.rxbuf, PLUTOSDR.rx0_i); p_dat < p_end; p_dat += p_inc) {
++        if (p_inc == 2 * sizeof(int16_t)) {
++            // only I/Q of one channel enabled: the buffer already is interleaved IQ.
++            // The DMA buffer is uncached: one bulk copy beats per-sample reads by ~4x on Zynq
++            memcpy(PLUTOSDR.readbuf, p_dat, (char *) p_end - (char *) p_dat);
++            plutosdrCallback(PLUTOSDR.readbuf, len);
++            continue;
++        }
++        for (; p_dat < p_end; p_dat += p_inc) {
+             *p++ = ((int16_t*) p_dat)[0]; // Real (I)
+             *p++ = ((int16_t*) p_dat)[1]; // Imag (Q)
+         }
