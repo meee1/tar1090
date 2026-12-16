@@ -7,6 +7,13 @@ Build (Ubuntu/Debian host: `gcc-arm-linux-gnueabihf cmake git make`):
 
     pluto/build.sh
 
+Or with only Docker on the host, building both the bundle and a firmware image (see below):
+
+    pluto/docker-build.sh                    # stock ADALM-Pluto: base is ADI's plutosdr-fw release ($ADI_FW, default v0.40)
+    pluto/docker-build.sh path/to/pluto.frm  # Pluto+ or any other base image
+
+Output goes to `pluto/build-docker/`. CI runs the same and uploads both files.
+
 Load and run (default password `analog`):
 
     gunzip -c pluto/build/tar1090-pluto.tar.gz | ssh root@192.168.2.1 'tar xf - -C /tmp'

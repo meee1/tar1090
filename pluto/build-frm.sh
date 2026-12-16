@@ -11,8 +11,9 @@ set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
 IN=$(realpath "$1")
-OUT=$(realpath -m "${2:-$HERE/build/pluto-tar1090.frm}")
-BUNDLE=$HERE/build/tar1090-pluto.tar.gz
+B=${BUILD_DIR:-$HERE/build}
+OUT=$(realpath -m "${2:-$B/pluto-tar1090.frm}")
+BUNDLE=$B/tar1090-pluto.tar.gz
 [[ -f $BUNDLE ]] || "$HERE/build.sh"
 W=$(mktemp -d)
 trap 'rm -rf "$W"' EXIT

@@ -1,11 +1,11 @@
 #!/bin/bash
 # Cross-build a self-contained tar1090 + readsb bundle for a stock ADALM-Pluto.
-# Output: pluto/build/tar1090-pluto.tar.gz  (copy to the Pluto, see pluto/README.md)
+# Output: pluto/build/tar1090-pluto.tar.gz (or $BUILD_DIR)  (copy to the Pluto, see pluto/README.md)
 # Needs: arm-linux-gnueabihf-gcc (with static libc), cmake, git, make
 set -euo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-B=$HERE/build
+B=${BUILD_DIR:-$HERE/build}
 P=$B/sysroot
 STAGE=$B/stage
 export CC=arm-linux-gnueabihf-gcc AR=arm-linux-gnueabihf-ar
