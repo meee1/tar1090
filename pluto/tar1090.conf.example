@@ -1,0 +1,8 @@
+# Copy to /mnt/jffs2/tar1090.conf (survives reboot) and edit.
+LAT=
+LON=
+GAIN=              # dB, 0..77; empty = readsb default (manual, ~71). No AGC on Pluto
+GW=                # IP of the PC sharing internet with the Pluto, e.g. 192.168.4.10; empty = offline, no feeds
+DNS=1.1.1.1
+ADSBLOL=yes        # feed adsb.lol (needs GW); feeder uuid is kept in /mnt/jffs2/adsblol-uuid
+FR24KEY=           # sharing key; get one with: /tmp/tar1090/fr24feed --signup  (key lands in /etc/fr24feed.ini)

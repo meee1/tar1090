@@ -45,9 +45,10 @@ make -s -C readsb -j$J readsb PLUTOSDR=yes ZLIB_STATIC=yes DISABLE_INTERACTIVE=y
     OPTIMIZE="$ARCH -I$P/include -DSC16Q11_TABLE_BITS=8" LDFLAGS="-static -L$P/lib" \
     LIBS_SDR="-lad9361 -liio"
 
-# busybox with only httpd: Pluto firmware ships without one
+# busybox with only httpd + ntpd: Pluto firmware ships without them (fr24feed needs real time)
 (cd busybox && make -s allnoconfig >/dev/null && \
  sed -i -e 's/# CONFIG_STATIC is not set/CONFIG_STATIC=y/' -e 's/# CONFIG_HTTPD is not set/CONFIG_HTTPD=y/' -e 's/# CONFIG_LFS is not set/CONFIG_LFS=y/' \
+        -e 's/# CONFIG_NTPD is not set/CONFIG_NTPD=y/' \
         -e 's/# CONFIG_FEATURE_HTTPD_GZIP is not set/CONFIG_FEATURE_HTTPD_GZIP=y/' .config && \
  { yes "" || true; } | make -s oldconfig >/dev/null && make -s -j$J CROSS_COMPILE=arm-linux-gnueabihf-)
 
@@ -56,7 +57,11 @@ cp readsb/readsb busybox/busybox "$STAGE/tar1090/"
 arm-linux-gnueabihf-strip "$STAGE/tar1090/readsb" "$STAGE/tar1090/busybox"
 cp -r "$HERE/../html/." "$STAGE/tar1090/html/"
 ln -s /tmp/readsb "$STAGE/tar1090/html/data"
-cp "$HERE/start.sh" "$STAGE/tar1090/"
+cp "$HERE/start.sh" "$HERE/tar1090.conf.example" "$STAGE/tar1090/"
+# fr24feed is a closed static armhf binary from FR24; fetched, not built
+FR24=fr24feed_1.0.57-1_armhf.tgz
+[[ -f $FR24 ]] || curl -sfL -o $FR24 https://repo-feed.flightradar24.com/rpi_binaries/$FR24
+tar -xzf $FR24 -O fr24feed_armhf/fr24feed > "$STAGE/tar1090/fr24feed" && chmod +x "$STAGE/tar1090/fr24feed"
 # ponytail: no aircraft type DB (adds ~40MB of git clone); map + tracks work without it
 tar -C "$STAGE" -czf "$B/tar1090-pluto.tar.gz" tar1090
 ls -lh "$B/tar1090-pluto.tar.gz"

@@ -14,4 +14,17 @@ Load and run (default password `analog`):
 
 Then open http://192.168.2.1:8080/ (use your Pluto's IP). Extra readsb args (e.g. `--gain`) go after `start.sh`.
 Stop with `sh /tmp/tar1090/start.sh stop`; readsb logs to `/tmp/readsb.log`.
+## Feeding adsb.lol and Flightradar24
+
+The Pluto only has the USB network to its PC, so the PC must route for it.
+On Windows (admin PowerShell; adapter is the one holding 192.168.4.10):
+
+    Set-NetIPInterface -InterfaceAlias "Ethernet 7" -Forwarding Enabled
+    New-NetNat -Name pluto -InternalIPInterfaceAddressPrefix 192.168.4.0/24
+
+Then on the Pluto, `cp /tmp/tar1090/tar1090.conf.example /mnt/jffs2/tar1090.conf`, set `GW=192.168.4.10`,
+`LAT`/`LON`, and for FR24 run `/tmp/tar1090/fr24feed --signup` once and put the `fr24key` from
+`/etc/fr24feed.ini` into `FR24KEY`. Re-run `start.sh`. Logs: `/tmp/readsb.log`, `/tmp/fr24feed.out`.
+No MLAT (no Python on the Pluto).
+
 Not included: aircraft type/operator DB (wiedehopf/tar1090-db) and tar1090.sh history chunks.
