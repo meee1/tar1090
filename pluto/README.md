@@ -63,7 +63,7 @@ On Windows (admin PowerShell; adapter is the one holding 192.168.4.10):
 
 Then on the Pluto, `cp /tmp/tar1090/tar1090.conf.example /mnt/jffs2/tar1090.conf`, set `GW=192.168.4.10` (USB-only Pluto),
 `LAT`/`LON`, and for FR24 run `fr24feed --signup` once on any Linux machine (FR24's linux tgz) and put the
-`fr24key` from its `/etc/fr24feed.ini` into `FR24KEY`; `start.sh` then fetches fr24feed into RAM. Re-run `start.sh`. Logs: `/tmp/readsb.log`, `/tmp/fr24feed.out`, `/tmp/tar1090-boot.log` (firmware image).
+`fr24key` from its `/etc/fr24feed.ini` into `FR24KEY`; `start.sh` then fetches fr24feed into RAM. Re-run `start.sh`. fr24feed expects `/bin/bash` (it hangs without it) and a CA bundle, neither of which the Pluto has, so `start.sh` adds a `/bin/bash` → `sh` shim and links the bundled `ca-certificates.crt`. FR24 status: `http://<pluto>:8754`. Logs: `/tmp/readsb.log`, `/tmp/fr24feed.out`, `/tmp/tar1090-boot.log` (firmware image).
 No MLAT (no Python on the Pluto).
 
 Not included: aircraft type/operator DB (wiedehopf/tar1090-db) and tar1090.sh history chunks.

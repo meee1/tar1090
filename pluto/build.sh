@@ -60,6 +60,7 @@ arm-linux-gnueabihf-strip "$STAGE/tar1090/readsb" "$STAGE/tar1090/busybox"
 cp -r "$HERE/../html/." "$STAGE/tar1090/html/"
 ln -s /tmp/readsb "$STAGE/tar1090/html/data"
 cp "$HERE/start.sh" "$HERE/autorun.sh" "$HERE/tar1090.conf.example" "$STAGE/tar1090/"
+cp /etc/ssl/certs/ca-certificates.crt "$STAGE/tar1090/"  # Pluto has no CA bundle; fr24feed needs one
 # ponytail: no aircraft type DB (adds ~40MB of git clone); map + tracks work without it
 tar -C "$STAGE" -czf "$B/tar1090-pluto.tar.gz" tar1090
 ls -lh "$B/tar1090-pluto.tar.gz"

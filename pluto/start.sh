@@ -46,6 +46,9 @@ if [ -n "$ONLINE" ] && [ -n "$FR24KEY" ] && [ ! -x /tmp/fr24feed ]; then
     rm -f /tmp/$FR24 /tmp/fr24feed.new
 fi
 if [ -n "$ONLINE" ] && [ -n "$FR24KEY" ] && [ -x /tmp/fr24feed ]; then
+    # fr24feed fork/execs /bin/bash (hangs in the child if missing) and verifies TLS against the system CA bundle
+    [ -e /bin/bash ] || { printf '#!/bin/sh\nexec /bin/sh "$@"\n' > /bin/bash && chmod +x /bin/bash; }
+    [ -e /etc/ssl/certs/ca-certificates.crt ] || { mkdir -p /etc/ssl/certs && ln -s "$D/ca-certificates.crt" /etc/ssl/certs/; }
     cat > /tmp/fr24feed.ini <<EOF
 receiver="beast-tcp"
 host="127.0.0.1:30005"
